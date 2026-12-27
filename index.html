@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee9">
+<title>Твой год маленьких чудес — для Кариши</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fbf5ef;--paper:#fffaf6;--rose:#d99b9d;--pink:#f1d8d5;--wine:#754b55;--green:#788b70;--ink:#59464a;--line:#ead8d0}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope, sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#b98d7f .55px,transparent .55px);background-size:9px 9px;z-index:-1}
+button{font:inherit;color:inherit}.serif{font-family:"Cormorant Garamond",serif}
+.hero{min-height:94vh;display:grid;place-items:center;padding:70px 22px;position:relative;text-align:center;overflow:hidden}
+.hero-inner{max-width:780px;position:relative;z-index:1}.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:10px;color:var(--green)}
+.hero h1{font:500 clamp(54px,10vw,108px)/.9 "Cormorant Garamond",serif;color:var(--wine);margin:22px 0 18px}
+.hero p{font:400 20px/1.6 "Cormorant Garamond",serif;max-width:470px;margin:0 auto 30px;color:#846c6d}
+.flower{position:absolute;font-size:clamp(65px,12vw,130px);opacity:.72;filter:drop-shadow(0 8px 12px #b77c7b22);animation:float 7s ease-in-out infinite}
+.f1{top:10%;left:7%;transform:rotate(-18deg)}.f2{right:7%;top:17%;animation-delay:-2s}.f3{bottom:9%;left:14%;font-size:75px;animation-delay:-4s}.f4{bottom:8%;right:13%;font-size:82px;animation-delay:-1s}
+@keyframes float{50%{translate:0 -12px;rotate:5deg}}
+.btn{border:1px solid #c99598;background:var(--wine);color:#fffaf7;border-radius:40px;padding:14px 27px;cursor:pointer;transition:.25s;letter-spacing:.04em}.btn:hover{background:#8b6069;transform:translateY(-2px);box-shadow:0 10px 24px #754b5522}
+.scroll-note{margin-top:56px;font-size:10px;letter-spacing:.18em;color:#a78e88;text-transform:uppercase}
+section{padding:90px 22px}.section-head{text-align:center;max-width:650px;margin:0 auto 42px}.section-head .eyebrow{margin-bottom:10px}.section-head h2{font:500 clamp(40px,6vw,62px)/1 "Cormorant Garamond",serif;color:var(--wine);margin:0 0 12px}.section-head p{font-size:13px;line-height:1.8;color:#927b78}
+.bouquets{background:#f6eae5}.bouquet-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.bouquet{min-height:260px;border:1px solid #ead4ce;background:var(--paper);border-radius:160px 160px 18px 18px;padding:28px 18px 24px;text-align:center;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.bouquet:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 35px #8e62621b}.bouquet .art{font-size:54px;height:92px;display:grid;place-items:center}.bouquet h3{font:600 27px/1 "Cormorant Garamond",serif;color:var(--wine);margin:8px 0}.bouquet p{font-size:11px;line-height:1.6;color:#9a817e;margin:0}.bouquet:after{content:"";position:absolute;inset:10px;border:1px solid #f0e2dc;border-radius:160px 160px 13px 13px;pointer-events:none}
+.calendar-section{background:var(--cream)}.calendar-wrap{max-width:850px;margin:auto;background:var(--paper);border:1px solid var(--line);padding:clamp(20px,5vw,48px);box-shadow:0 20px 60px #79575a12;position:relative}
+.calendar-wrap:before,.calendar-wrap:after{content:"✿";position:absolute;color:#c58d91;font-size:30px;top:13px}.calendar-wrap:before{left:16px}.calendar-wrap:after{right:16px}
+.cal-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:12px 0 22px}.cal-top h3{font:500 42px "Cormorant Garamond",serif;color:var(--wine);margin:0;text-align:center;flex:1}.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff8f4;cursor:pointer;font-size:20px}.arrow:hover{background:var(--pink)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.weekdays div{text-align:center;font-size:10px;color:#a48b84;letter-spacing:.08em;padding:8px 0}.day{aspect-ratio:1;border:1px solid #f0e3dd;background:#fffdfa;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:13px;position:relative;transition:.2s}.day:hover{background:#f5e2df;transform:scale(1.07)}.day.has-note:after{content:"";width:4px;height:4px;border-radius:50%;background:var(--rose);position:absolute;bottom:7px}.day.empty{border:0;background:transparent;cursor:default}.day.empty:hover{transform:none}
+.calendar-hint{text-align:center;font:italic 17px "Cormorant Garamond",serif;color:#a48a84;margin:23px 0 0}
+.final{background:#f1e2dc;text-align:center;padding:110px 22px;position:relative;overflow:hidden}.final h2{font:500 clamp(45px,7vw,75px)/.95 "Cormorant Garamond",serif;color:var(--wine);margin:16px 0}.final p{font:400 20px/1.6 "Cormorant Garamond",serif;color:#876e70;max-width:500px;margin:0 auto 25px}.location{display:inline-block;background:#fffaf6;border:1px dashed #c99598;padding:18px 28px;color:var(--wine);font-size:14px;letter-spacing:.04em;max-width:90%;margin-top:8px}
+footer{text-align:center;padding:24px;font:italic 16px "Cormorant Garamond",serif;color:#a78d88}
+.modal{position:fixed;inset:0;background:#4b343c88;display:none;place-items:center;padding:20px;z-index:5;backdrop-filter:blur(5px)}.modal.show{display:grid}.modal-card{max-width:480px;width:100%;background:var(--paper);padding:42px 32px 34px;text-align:center;border:1px solid #e8d4ce;box-shadow:0 20px 70px #3e273344;position:relative;animation:appear .3s ease}.modal-card:before{content:"✿";font-size:28px;color:var(--rose)}.modal-card h3{font:500 38px "Cormorant Garamond",serif;color:var(--wine);margin:10px 0}.modal-card p{font:400 22px/1.5 "Cormorant Garamond",serif;color:#80696b;margin:0 0 25px}.close{position:absolute;right:13px;top:10px;border:0;background:none;font-size:25px;cursor:pointer;color:#9b7e7e}
+@keyframes appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:760px){.bouquet-grid{grid-template-columns:repeat(2,1fr)}.bouquet{min-height:230px}.flower.f1{left:-10px}.flower.f2{right:-12px}.flower.f3{left:4%}.flower.f4{right:4%}}
+@media(max-width:420px){section{padding:68px 16px}.bouquet-grid{gap:10px}.bouquet{padding:23px 12px;min-height:220px}.bouquet h3{font-size:24px}.calendar-wrap{padding:25px 12px}.weekdays,.days{gap:4px}.day{font-size:12px}.day.has-note:after{bottom:5px}.cal-top h3{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="hero" id="home">
+  <span class="flower f1">🌷</span><span class="flower f2">🌸</span><span class="flower f3">✿</span><span class="flower f4">🌼</span>
+  <div class="hero-inner">
+    <div class="eyebrow">маленькая цветочная лавка радостей</div>
+    <h1>Твой год<br>маленьких чудес</h1>
+    <p>Для Кариши — коллекция тёплых слов, приятных неожиданностей и дней, в которых обязательно найдётся что-то хорошее.</p>
+    <button class="btn" onclick="document.querySelector('#bouquets').scrollIntoView({behavior:'smooth'})">Заглянуть в лавку</button>
+    <div class="scroll-note">листай ниже · здесь всё для тебя</div>
+  </div>
+</header>
+<section class="bouquets" id="bouquets">
+  <div class="section-head"><div class="eyebrow">собрано с теплом</div><h2>Выбери свой букет</h2><p>У каждого букета свой характер. Нажми на тот, который сегодня подходит твоему настроению.</p></div>
+  <div class="bouquet-grid">
+    <article class="bouquet" onclick="openBouquet(0)"><div class="art">🌷</div><h3>Хорошие мысли</h3><p>Немного света для твоего дня</p></article>
+    <article class="bouquet" onclick="openBouquet(1)"><div class="art">🌸</div><h3>Приятные неожиданности</h3><p>Пусть хорошее случается внезапно</p></article>
+    <article class="bouquet" onclick="openBouquet(2)"><div class="art">🪻</div><h3>Уютные вечера</h3><p>Для спокойствия, тепла и себя</p></article>
+    <article class="bouquet" onclick="openBouquet(3)"><div class="art">🌼</div><h3>Истории, которые хочется прочитать</h3><p>Пусть впереди будет много красивых сюжетов</p></article>
+  </div>
+</section>
+<section class="calendar-section" id="calendar">
+  <div class="section-head"><div class="eyebrow">365 поводов улыбнуться</div><h2>Твой календарь чудес</h2><p>Выбирай любую дату — возможно, именно там спрятаны слова, которые тебе сегодня нужны.</p></div>
+  <div class="calendar-wrap">
+    <div class="cal-top"><button class="arrow" id="prev" aria-label="Предыдущий месяц">‹</button><h3 id="monthTitle">Январь 2027</h3><button class="arrow" id="next" aria-label="Следующий месяц">›</button></div>
+    <div class="weekdays"><div>ПН</div><div>ВТ</div><div>СР</div><div>ЧТ</div><div>ПТ</div><div>СБ</div><div>ВС</div></div>
+    <div class="days" id="days"></div>
+    <div class="calendar-hint">«У каждого дня есть шанс стать особенным»</div>
+  </div>
+</section>
+<section class="final" id="surprise">
+  <div class="eyebrow">и ещё кое-что для тебя</div>
+  <h2>Пусть чудеса<br>будут не только на страницах</h2>
+  <p>Кариша, пусть в твоей жизни будет побольше поводов улыбаться, красивых историй и моментов, которые хочется бережно хранить.</p>
+  <div class="location">📍 [ЗДЕСЬ БУДЕТ ЛОКАЦИЯ ТВОЕГО ПОДАРКА]</div>
+</section>
+<footer>С теплом и самыми добрыми пожеланиями ✿</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><button class="close" onclick="closeModal()" aria-label="Закрыть">×</button><h3 id="modalTitle"></h3><p id="modalText"></p><button class="btn" onclick="closeModal()">Заберу с собой</button></div></div>
+<script>
+const bouquets=[
+ {title:"Букет хороших мыслей",items:["Ты можешь гораздо больше, чем иногда думаешь. Не забывай об этом.","Пусть сегодня ты увидишь в себе столько прекрасного, сколько видят в тебе другие.","Необязательно быть идеальной. Достаточно быть собой — и это уже прекрасно.","Ты заслуживаешь доброты. В том числе от самой себя.","Даже самый обычный день может стать началом чего-то чудесного."]},
+ {title:"Букет приятных неожиданностей",items:["Сегодня тебя может ждать маленькая радость. Не пропусти её!","Пусть случайная улыбка незнакомца станет знаком: день будет хорошим.","Однажды планы поменяются — и окажется, что так даже лучше.","Желаю найти что-то приятное там, где совсем не искала.","Пусть хорошие новости приходят без предупреждения."]},
+ {title:"Букет уютных вечеров",items:["Сегодня официально разрешается никуда не спешить, укутаться в плед и выдохнуть.","Пусть рядом будет что-то вкусное, любимая музыка и полное отсутствие срочных дел.","Устрой себе вечер, который не нужно ни с кем делить, если самой так хочется.","Пусть дома всегда ждут тепло, покой и ощущение: я на своём месте.","Иногда лучший план на вечер — просто быть счастливой в тишине."]},
+ {title:"Букет историй, которые хочется прочитать",items:["Пусть следующая история, в которую ты влюбишься, окажется не только в книге, но и в жизни.","Желаю встречать людей, после которых хочется верить в хорошее.","Впереди ещё столько страниц, которые удивят тебя самым приятным образом.","Пусть каждый новый поворот сюжета ведёт к чему-то прекрасному.","Не закрывай книгу раньше времени: самые интересные главы могут быть впереди."]}
+];
+const predictions=[
+"Сегодня хороший день, чтобы похвалить себя. Даже за самые маленькие победы.",
+"Пусть кто-нибудь скажет тебе что-то очень приятное. А если нет — я скажу: ты чудесная.",
+"Тебя ждёт маленькая радость. Возможно, она уже прячется где-то рядом.",
+"Сегодня можно смело выбирать себя, свои желания и самый вкусный десерт.",
+"Улыбнись своему отражению. Там очень симпатичная девушка.",
+"Пусть все сложные вопросы сегодня подождут, а приятные моменты — случатся.",
+"Сегодня твоя суперсила — очаровывать мир, даже ничего для этого не делая.",
+"Запланируй маленькое приключение. Даже прогулка за любимым напитком считается.",
+"Кто-то сегодня точно вспомнит о тебе с улыбкой.",
+"Не забывай: отдых — это тоже важное дело. И ты его заслужила.",
+"Пусть день принесёт повод сказать: «Как же хорошо, что это случилось!»",
+"Сегодня звёзды советуют быть к себе особенно нежной.",
+"Тебе можно всё: передумать, помечтать, начать заново и заказать вкусненькое.",
+"В ближайшее время тебя ждёт приятный сюрприз. Просто будь внимательна к мелочам.",
+"Пусть сегодня всё складывается чуть легче, чем ты ожидала.",
+"Ты — чья-то любимая причина улыбнуться. И это очень здорово.",
+"Сегодня отличный день для новой главы, даже если она начинается с чашки чая.",
+"Желаю тебе побольше поводов смеяться так, чтобы болели щёки.",
+"Пусть планы сбудутся, а незапланированное окажется ещё лучше.",
+"Сегодня не нужно торопиться. Красивые вещи тоже любят неспешность.",
+"Пусть рядом окажется человек, с которым можно быть совершенно настоящей.",
+"Маленькое напоминание: ты уже достаточно хороша. Без всяких «если».",
+"Сегодня можно купить цветы просто так. Особенно если это ты.",
+"Пусть в твоём дне найдётся место для чего-то совершенно бесполезного, но очень приятного.",
+"Скоро будет момент, который захочется сохранить в памяти. Не забудь им насладиться.",
+"Твой внутренний компас сегодня показывает на радость. Следуй за ним.",
+"Даже если день начался не идеально, у него ещё есть шанс стать любимым.",
+"Пусть сегодня тебя окружают красивые слова, добрые люди и вкусная еда.",
+"Не откладывай маленькое счастье на потом. Оно прекрасно подходит для сегодня.",
+"Ты справишься. А после обязательно устрой себе маленькое празднование.",
+"Пусть этот день будет похож на любимую песню: тёплый, красивый и хочется повторить."
+];
+const months=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+let shownMonth=0;
+function showModal(title,text){document.getElementById("modalTitle").textContent=title;document.getElementById("modalText").textContent=text;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function openBouquet(i){const b=bouquets[i];const item=b.items[Math.floor(Math.random()*b.items.length)];showModal(b.title,item)}
+function renderCalendar(){const year=2027,month=shownMonth;document.getElementById("monthTitle").textContent=months[month]+" "+year;const box=document.getElementById("days");box.innerHTML="";const offset=(new Date(year,month,1).getDay()+6)%7;const count=new Date(year,month+1,0).getDate();for(let i=0;i<offset;i++){const e=document.createElement("div");e.className="day empty";box.appendChild(e)}for(let d=1;d<=count;d++){const b=document.createElement("button");b.className="day has-note";b.textContent=d;b.setAttribute("aria-label",d+" "+months[month]);b.addEventListener("click",()=>{const index=(month*31+d*7+month+d)%predictions.length;showModal(d+" "+months[month],predictions[index])});box.appendChild(b)}}
+document.getElementById("prev").addEventListener("click",()=>{shownMonth=(shownMonth+11)%12;renderCalendar()});
+document.getElementById("next").addEventListener("click",()=>{shownMonth=(shownMonth+1)%12;renderCalendar()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderCalendar();
+</script>
+</body>
+</html>
